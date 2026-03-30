@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Library Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/ios-filled/50/6366F1/library.png" alt="Logo">
+                <span>LibraryHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="members.html">Members</a>
+                <a href="transactions.html">Transactions</a>
+            </div>
+            <div class="user-profile">
+                <span>Mercy M.</span>
+                <div class="avatar">M</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h2>Library Overview</h2>
+            <p>Welcome back! Here is a summary of your library's current status.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #EEF2FF; color: #6366F1;">
+                    <img src="https://img.icons8.com/ios-filled/35/6366F1/book-stack.png" alt="Books">
+                </div>
+                <div class="stat-info">
+                    <h3 id="dash-totalBooks">--</h3> <p>Total Books</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ECFDF5; color: #10B981;">
+                    <img src="https://img.icons8.com/ios-filled/35/10B981/conference-call.png" alt="Members">
+                </div>
+                <div class="stat-info">
+                    <h3 id="dash-totalMembers">--</h3>
+                    <p>Active Members</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #FFFBEB; color: #F59E0B;">
+                    <img src="https://img.icons8.com/ios-filled/35/F59E0B/return-book.png" alt="Issued">
+                </div>
+                <div class="stat-info">
+                    <h3 id="dash-issuedBooks">--</h3>
+                    <p>Books Issued</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #FEF2F2; color: #EF4444;">
+                    <img src="https://img.icons8.com/ios-filled/35/EF4444/money-bag-kenya.png" alt="Fines">
+                </div>
+                <div class="stat-info">
+                    <h3 id="dash-pendingFines">KES 0</h3>
+                    <p>Unpaid Fines</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-lower-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px;">
+            
+            <section class="inventory-section">
+                <div class="inventory-header">
+                    <h3>Recent Transactions</h3>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Member</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentActivityBody">
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: #888;">Fetching latest activity...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="inventory-section">
+                <div class="inventory-header">
+                    <h3>Quick Management</h3>
+                </div>
+                <div class="form-actions" style="flex-direction: column; gap: 12px; align-items: stretch;">
+                    <a href="transactions.html" class="submit-btn" style="text-decoration: none; text-align: center; background-color: #6366F1;">Issue a Book</a>
+                    <a href="books.html" class="submit-btn" style="text-decoration: none; text-align: center; background-color: #b9107e;">Add New Book</a>
+                    <a href="members.html" class="cancel-btn" style="text-decoration: none; text-align: center; border: 1px solid #ddd;">Register Member</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

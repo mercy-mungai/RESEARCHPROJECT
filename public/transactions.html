@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | Library Hub Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/ios-filled/50/6366F1/library.png" alt="Library Logo">
+                <span>LibraryHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="members.html">Members</a>
+                <a href="transactions.html" class="active">Transactions</a>
+                <a href="fines.html">Fines</a>
+            </div>
+            <div class="user-profile">
+                <span>Mercy M.</span>
+                <div class="avatar">M</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="transactionSection">
+            <div class="library-card" style="border-top-color: #10B981;">
+                <div class="header">
+                    <img src="https://img.icons8.com/ios-filled/50/10B981/exchange-lines.png" alt="Transaction Icon">
+                    <h2>Issue New Book</h2>
+                    <p>Connect a member to a book to create a new loan record.</p>
+                </div>
+
+                <form id="transactionForm">
+                    <input type="hidden" id="transId" name="id">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="transMember">Search Member (Name or ID)</label>
+                            <input list="memberList" id="transMember" name="member_query" placeholder="Start typing name..." required>
+                            <datalist id="memberList">
+                                </datalist>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="transBook">Search Book (Title or ISBN)</label>
+                            <input list="bookList" id="transBook" name="book_query" placeholder="Start typing title..." required>
+                            <datalist id="bookList">
+                                </datalist>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="issueDate">Issue Date</label>
+                            <input type="date" id="issueDate" name="issue_date" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="dueDate">Expected Return Date</label>
+                            <input type="date" id="dueDate" name="due_date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="issueSubmitBtn" class="submit-btn" style="background-color: #10B981;">Confirm Book Issue</button>
+                        <button type="reset" class="cancel-btn">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="inventory-section">
+            <div class="inventory-header">
+                <div class="title-area">
+                    <h3>Current Loans & Circulation</h3>
+                    <p>Tracking all books currently checked out by members.</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="transSearch" placeholder="Search by member, book or status...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TXN ID</th>
+                            <th>Member</th>
+                            <th>Book Title</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 20px; color: #666;">
+                                Loading circulation data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

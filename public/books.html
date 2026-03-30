@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books | Library Hub Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/ios-filled/50/6366F1/library.png" alt="Library Logo">
+                <span>LibraryHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html" class="active">Books</a>
+                <a href="members.html">Members</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="fines.html">Fines</a>
+            </div>
+            <div class="user-profile">
+                <span>Admin</span>
+                <div class="avatar">M</div> </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="bookSection">
+            <div class="library-card" style="border-top-color: var(--primary-pink);">
+                <div class="header">
+                    <img src="https://img.icons8.com/ios-filled/50/b9107e/book-stack.png" alt="Book Icon">
+                    <h2 id="bookFormTitle">Add New Book</h2>
+                    <p>Register new inventory items into the system catalog.</p>
+                </div>
+
+                <form id="bookForm">
+                    <input type="hidden" id="bookId" name="id">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="bTitle">Book Title</label>
+                            <input type="text" id="bTitle" name="title" placeholder="e.g. Mastering Laravel" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="bAuthor">Author Name</label>
+                            <input type="text" id="bAuthor" name="author" placeholder="e.g. Taylor Otwell" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="bIsbn">ISBN / Serial Number</label>
+                            <input type="text" id="bIsbn" name="isbn" placeholder="e.g. 978-0132350884" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="bCategory">Book Category</label>
+                            <select id="bCategory" name="category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Networking">Networking</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                                <option value="Database">Database Management</option>
+                                <option value="Ethics">Professional Ethics</option>
+                            </select>
+                        </div>
+                        <div class="input-group" style="flex: 0.5;">
+                            <label for="bQuantity">Quantity (Total)</label>
+                            <input type="number" id="bQuantity" name="quantity" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="bookSubmitBtn" class="submit-btn" style="background-color: var(--primary-pink);">Add to Catalog</button>
+                        <button type="reset" id="resetBtn" class="cancel-btn">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="inventory-section">
+            <div class="inventory-header">
+                <div class="title-area">
+                    <h3>Library Catalog</h3>
+                    <p>Managing live inventory and stock levels.</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="bookSearch" placeholder="Search by title, author or ISBN...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Category</th>
+                            <th>Stock (Avail/Total)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px; color: #666;">
+                                Loading catalog data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

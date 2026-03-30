@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members | Library Hub Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/ios-filled/50/6366F1/library.png" alt="Library Logo">
+                <span>LibraryHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="members.html" class="active">Members</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="fines.html">Fines</a>
+            </div>
+            <div class="user-profile">
+                <span>Mercy M.</span>
+                <div class="avatar">M</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="memberSection">
+            <div class="library-card">
+                <div class="header">
+                    <img src="https://img.icons8.com/ios-filled/50/6366F1/add-user-male.png" alt="Member Icon">
+                    <h2 id="memberFormTitle">Member Registration</h2>
+                    <p>Register new library patrons and manage their access profiles.</p>
+                </div>
+
+                <form id="memberForm">
+                    <input type="hidden" id="memberId" name="id">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="name" placeholder="e.g. Mercy Blear" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cardID">Library Card ID</label>
+                            <input type="text" id="cardID" name="card_id" placeholder="e.g. LIB-2026-001" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="e.g. mercy@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="userType">Member Type</label>
+                            <select id="userType" name="type" required>
+                                <option value="" disabled selected>Select Type</option>
+                                <option value="Student">Student</option>
+                                <option value="Faculty">Faculty</option>
+                                <option value="Guest">Guest</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="dept">Department</label>
+                            <input type="text" id="dept" name="department" placeholder="e.g. ICT Department">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="memberSubmitBtn" class="submit-btn">Register Member</button>
+                        <button type="reset" id="memberResetBtn" class="cancel-btn">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="inventory-section">
+            <div class="inventory-header">
+                <div class="title-area">
+                    <h3>Member Directory</h3>
+                    <p>Search and manage registered library members.</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="memberSearch" placeholder="Search by name, ID or department...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Card ID</th>
+                            <th>Type</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px; color: #666;">
+                                Loading member directory...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

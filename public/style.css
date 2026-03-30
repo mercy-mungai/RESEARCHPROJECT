@@ -1,0 +1,294 @@
+/* 1. Global Modern Variables */
+:root {
+    --primary-indigo: #6366F1;
+    --primary-pink: #EC4899; 
+    --primary-green: #10B981; /* Added for Transactions */
+    --primary-hover: #4F46E5;
+    --dark-charcoal: #1E293B;
+    --slate-600: #475569;
+    --slate-400: #94A3B8;
+    --bg-light: #F8FAFC;
+    --white: #ffffff;
+    --border-color: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    --transition: all 0.2s ease;
+}
+
+/* 2. Base Reset & Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--dark-charcoal);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* 3. Top Navigation Bar */
+.navbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.8rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--primary-indigo);
+    text-decoration: none;
+}
+
+.logo img { width: 32px; }
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--slate-600);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-indigo);
+    background: #f0f2ff;
+}
+
+/* 4. Layout & Dashboard */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: #f1f5f9;
+}
+
+.stat-info h3 { font-size: 22px; margin-bottom: 2px; }
+.stat-info p { color: var(--slate-600); font-size: 0.85rem; font-weight: 500; }
+
+/* 5. Forms & Library Cards */
+.library-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    border-top: 5px solid var(--primary-indigo);
+}
+
+/* Color coding for different sections */
+#bookSection .library-card { border-top-color: var(--primary-pink); }
+#transactionSection .library-card { border-top-color: var(--primary-green); }
+
+.header { margin-bottom: 20px; }
+.header h2 { font-size: 1.25rem; font-weight: 700; color: var(--dark-charcoal); }
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--slate-600);
+}
+
+input, select {
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.submit-btn {
+    background: var(--primary-indigo);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 2;
+}
+
+.cancel-btn {
+    background: #f1f5f9;
+    color: var(--slate-600);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
+}
+
+/* 6. Inventory & Tables */
+.inventory-section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-box input {
+    min-width: 280px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    padding-left: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 12px;
+    background: #f8fafc;
+    color: var(--slate-600);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+/* 7. Badges & Dynamic UI */
+.badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Status Colors */
+.badge.issued { background: #fff7ed; color: #9a3412; border: 1px solid #ffedd5; }
+.badge.returned { background: #f0fdf4; color: #166534; border: 1px solid #dcfce7; }
+
+/* Role Colors */
+.badge-student { background: #eef2ff; color: #4338ca; }
+.badge-faculty { background: #fffbeb; color: #92400e; }
+
+.delete-btn {
+    color: #ef4444;
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.delete-btn:hover { text-decoration: underline; }
+
+/* Notifications */
+.notification {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. Responsive */
+@media (max-width: 768px) {
+    .nav-container { flex-direction: column; gap: 10px; }
+    .form-row { flex-direction: column; }
+    .container { margin: 15px auto; }
+}

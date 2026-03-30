@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Hub | Modern Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-indigo: #6366F1;
+            --dark-charcoal: #1e293b;
+            --slate-600: #475569;
+            --slate-400: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle at top right, #f5f7ff, transparent);
+            min-height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-badge {
+            background: #EEF2FF;
+            color: var(--primary-indigo);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: inline-block;
+            border: 1px solid #e0e7ff;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem); /* Responsive font size */
+            font-weight: 800;
+            color: var(--dark-charcoal);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title span {
+            color: var(--primary-indigo);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--slate-600);
+            max-width: 650px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .submit-btn, .cancel-btn {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .feature-preview {
+            margin-top: 60px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--slate-600);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 40px 20px; }
+            .cta-group { flex-direction: column; width: 100%; max-width: 300px; }
+            .feature-preview { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/ios-filled/50/6366F1/library.png" alt="Library Logo">
+                <span>LibraryHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="dashboard.html">System Dashboard</a>
+            </div>
+            <div class="user-profile">
+                <a href="dashboard.html" class="submit-btn" style="padding: 8px 20px; text-decoration: none; font-size: 0.85rem; background-color: var(--primary-indigo);">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="hero-badge">🚀 v2.0 Now live for ICT Departments</div>
+        
+        <h1 class="hero-title">
+            The Central Hub for <span>Inventory</span> <br>and Member Management.
+        </h1>
+        
+        <p class="hero-subtitle">
+            An all-in-one digital library solution to track book circulation, manage member records, and automate transactions with a modern, intuitive interface.
+        </p>
+
+        <div class="cta-group">
+            <a href="dashboard.html" class="submit-btn" style="text-decoration: none; padding: 16px 35px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; background-color: var(--primary-indigo);">
+                Get Started 
+                <img src="https://img.icons8.com/ios-glyphs/24/ffffff/arrow.png" style="width: 18px;" alt="arrow" />
+            </a>
+            <a href="books.html" class="cancel-btn" style="text-decoration: none; padding: 16px 35px; font-size: 1.1rem; border: 1px solid var(--border-color);">
+                Browse Catalog
+            </a>
+        </div>
+
+        <div class="feature-preview">
+            <div class="feature-item">
+                <img src="https://img.icons8.com/ios-filled/20/6366F1/ok--v1.png" alt="check">
+                Real-time Tracking
+            </div>
+            <div class="feature-item">
+                <img src="https://img.icons8.com/ios-filled/20/6366F1/ok--v1.png" alt="check">
+                Member Directory
+            </div>
+            <div class="feature-item">
+                <img src="https://img.icons8.com/ios-filled/20/6366F1/ok--v1.png" alt="check">
+                Automated Fines
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 40px; color: var(--slate-400); border-top: 1px solid var(--border-color); background: #fcfcfc;">
+        <p>&copy; 2026 Library Hub Management System. Built for ICT efficiency.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
